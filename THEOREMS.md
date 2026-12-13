@@ -1,0 +1,30 @@
+# Theorem guide and mathematical scope
+
+## 1. Fixed-marginal capacity
+For finitely many strictly positive normalized laws p_v on the natural numbers with unique strict maximum at 0 and shift domination p_v(a)p_v(b) ≤ p_v(0)p_v(a+b), the maximum number of pairwise orthogonal normalized joint pure states with both prescribed diagonal product marginals is floor(1/∏p_v(0)). Upper bound permits arbitrary joint coefficient matrices; lower bound constructs diagonal phase records. This applies to strictly increasing countable energies with nonincreasing successive gaps, positive inverse temperatures, and finite ground-shifted Boltzmann sums Z_v. Capacity is floor(∏Z_v). For k positive finite copies of E_n=E_* log(n+1), s=βE_*>1, it is floor(ζ(s)^k). See CollectiveCapacity.lean, GibbsCapacity.lean, CollectiveArithmeticCapacity.lean.
+
+## 2. Interaction-restricted model
+For N blocks with identical normalized countable law p and ground index o, g=p(o)∈(1/2,1), let x_v indicate an excited index. On one side of the canonical joint Schmidt product state, apply diagonal phase exp(iΦ), Φ=Σ_v α_v x_v+Σ_{uv∈E}θ_uv x_u x_v. The graph is finite and simple. Local phases are unrestricted, edge angles real, and the budget caps Σ_u|θ_uv^b−θ_uv^a|≤B for every vertex and pair of records. The two marginals are unchanged. The overlap groups the full countable spectrum exactly into a Bernoulli sector polynomial; this is not a truncation. See CountableProduct.lean, ArithmeticThermal.lean and SectorCapacity.lean.
+
+For q=(1−g)/g and L=−log q, the polynomial is Σ_{x∈{0,1}^V}∏_v(q exp(iΔα_v))^{x_v}∏_{uv∈E} exp(iΔθ_uv x_u x_v). Its normalized overlap is g^N times this polynomial.
+
+Set C=2 max_{0≤x≤L}(L−x)sinh x. Every finite allowed network has nonzero overlap at B≤C; for every B>C some finite tree has zero overlap. Equivalently a prescribed finite number M≥2 of pairwise orthogonal full-spectrum records is achievable on some finite graph iff B>C, by independent block constructions. This is not a fixed-size threshold. See Nonvanishing.lean and TreeRealization.lean.
+
+For B≥0, maximum anchored codebook size R(N,B) satisfies 1≤R≤floor(g^(-N)), and is supermultiplicative under disjoint unions. Its limiting bits per vertex rate exists and is positive iff B>C. See InformationRate.lean. If x_* maximizes the variational expression, below and at C the overlap has the finite-size lower bound [g(1−exp(−x_*))]^N. See QuantitativeOverlap.lean.
+
+## 3. Structural cost
+For x_*+tanh x_*=L, put κ=cosh x_*/(2 sinh² x_*). Every cancelling graph at positive integer degree cap D satisfies (B−C)D>B/(1+κB/D)^2. The checked sharp degree sandwich under its explicit small-excess condition bounds the minimum positive degree cap at B=C+ε between C/ε plus bounded additive corrections; hence D_min=C/ε+O_g(1) analytically. See SharpDegree.lean and ResidualCertificate.lean. The checked finite witness theorem constructs a tree of branching d, angle t∈[0,π], maximum degree d+1, incident budget (d+1)t, and exact order Σ_{j=0}^n d^j. For η=d sin(t/2)−(C/2)cosh(L/d)>0 its depth n≤ceil(L(sinh L+1)/η). See TreeDepthBound.lean. This is not an optimal network order estimate.
+
+## 4. Context and limits
+The phase polynomial is a complex Ising partition function after x_v=(1+σ_v)/2, with imaginary pair couplings and constant negative real field plus arbitrary imaginary fields. Related zero-free methods and quantum-circuit amplitudes are established. The exact threshold and sharp degree law are candidates for original contributions; this guide makes no priority claim. The fixed-marginal capacity concerns classical orthogonal labels, not arbitrary coherent superpositions. The zero-error threshold does not preclude approximate discrimination below it. An ideal balanced path-marker interferometer has visibility equal to marker overlap magnitude; applying these bounds to a marker of this form is an analytical application of standard quantum mechanics, not a universal model of measurement.
+
+Selected related references (not an exhaustive originality review):
+- Barvinok & Barvinok (2021), https://doi.org/10.1017/fms.2021.40
+- Peters & Regts, https://doi.org/10.1112/jlms.12286
+- Patel, Regts & Stam, https://arxiv.org/abs/2311.05574
+- Modi et al. (2018), https://doi.org/10.1103/PhysRevLett.120.230501
+- Li et al. (2019), https://doi.org/10.1103/PhysRevA.99.052343
+- Mann & Bremner (2019), https://doi.org/10.22331/q-2019-07-11-162
+- Englert (1996), https://doi.org/10.1103/PhysRevLett.77.2154
+
+The Lean library is the authoritative formal statement. The asymptotic restatement and physical interpretation are analytical consequences, not separate formal theorems. No claim is made of independent peer review, experimental validation or a new universal physical law.

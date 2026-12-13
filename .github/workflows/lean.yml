@@ -1,0 +1,54 @@
+name: Lean verification
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify release snapshot bytes
+        run: sha256sum --strict --check SHA256SUMS
+
+      - name: Install elan and the repository's pinned Lean
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 -o elan.tar.gz https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum --check
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd "$GITHUB_WORKSPACE"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          "$HOME/.elan/bin/lean" --version
+
+      - name: Fetch the pinned Mathlib cache for verified imports
+        env:
+          MATHLIB_NO_CACHE_ON_UPDATE: '1'
+        run: |
+          mapfile -t modules < <(find RelationalCompatibility.lean RelationalCompatibility -name '*.lean' -exec awk '$1 == "import" && $2 ~ /^Mathlib(\.|$)/ {print $2}' {} + | sort -u)
+          test "${#modules[@]}" -gt 0
+          lake exe cache get --repo=leanprover-community/mathlib4 "${modules[@]}"
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+
+      - name: Build the verified library and reject incomplete proofs
+        shell: bash
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee "$RUNNER_TEMP/lean-build.log"
+          if grep -E 'declaration uses .sorry.' "$RUNNER_TEMP/lean-build.log"; then
+            echo "::error::Unfinished proof in the verified build"
+            exit 1
+          fi
+
+      - name: Audit transitive axioms from the compiled public root
+        run: lake env lean verification/Audit.lean
+
+      - name: Replay project declarations in the kernel
+        run: lake env leanchecker -v RelationalCompatibility
