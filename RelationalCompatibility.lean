@@ -19,3 +19,5 @@ import RelationalCompatibility.ResidualCertificate
 import RelationalCompatibility.DegreeLinearLower
 import RelationalCompatibility.QuantitativeOverlap
 import RelationalCompatibility.TreeDepthBound
+import RelationalCompatibility.ExactDegreeWitness
+import RelationalCompatibility.ExactDegreeObstruction
