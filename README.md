@@ -2,7 +2,9 @@
 
 **Sharp interaction thresholds and structural costs of thermally masked information**
 
-Latest revision: Exact Finite-Degree Interaction Thresholds.
+Latest mathematical revision: Exact Finite-Degree Interaction Thresholds.
+
+Archived mathematical release v1.1.0 (14 December 2026): [version DOI 10.5281/zenodo.25174433](https://doi.org/10.5281/zenodo.25174433) · [project-wide DOI 10.5281/zenodo.25174432](https://doi.org/10.5281/zenodo.25174432). See the [expanded references and attribution guide](REFERENCES.md). The archival release and its proofs are unchanged by this documentation revision.
 
 Independent, curiosity-driven, AI-assisted research. This is a mathematical research artifact, not a peer-reviewed publication. It contains a standalone machine-checkable development of exact fixed-marginal pure-state encoding capacity and interaction-limited orthogonality. See [the theorem guide](THEOREMS.md) for precise scope and literature context.
 
@@ -38,13 +40,13 @@ lake env lean verification/Audit.lean
 lake env leanchecker -v RelationalCompatibility
 ```
 
-The audit traverses compiled declarations and accepts only standard axioms propext, Classical.choice and Quot.sound. It is not a certification of originality, interpretation, or experimental physics. The package uses Lean 4.28.0 and a pinned Mathlib dependency. The initial mathematical development passed an audit of 806 compiled project declarations; the extended development passed a clean build, audit of 873 declarations and kernel replay. Consult the Actions run for the exact revision of this standalone export for its independent verification status. See the accompanying workflow for exact dependency cache commands.
+The audit traverses compiled declarations and accepts only standard axioms propext, Classical.choice and Quot.sound. It is not a certification of originality, interpretation, or experimental physics. The package uses Lean 4.28.0 and a pinned Mathlib dependency. The initial mathematical development passed an audit of 806 compiled project declarations; the extended development passed a clean build, audit of 873 declarations and kernel replay. The standalone archived v1.1.0 export passed its [verification run](https://github.com/Sebnoh123/RelationalCompatibility-Research/actions/runs/49200702209) at commit `489e375b979c1adb9f2cc328f394917899e40896` (3,008 build jobs; audit of 873 declarations; successful kernel replay). For any subsequent revision, consult its own Actions run. These automated checks are not independent human peer review. See the accompanying workflow for exact dependency cache commands.
 
 ## Limitations
-These are zero-error results in the stated encoding and control model; they are not general constraints on approximate communication, arbitrary measurements, or time. Local indistinguishability is not a claim of security against cooperating parties. Optimal total graph order and the full exact supercritical rate remain open. No independent review or experimental validation has been obtained.
+These are zero-error results in the stated encoding and control model; they are not general constraints on approximate communication, arbitrary measurements, or time. Local indistinguishability is not a claim of security against cooperating parties. Optimal total graph order and the full exact supercritical rate remain open. An AI-assisted research assessment informed the mathematical development and literature comparisons; no independent human peer review or experimental validation has been obtained.
 
 ## Reuse and attribution
 
 The original Lean proof code and verification tooling are available under the [MIT License](LICENSE); original explanatory text is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Both allow commercial reuse under their respective terms. See [licensing and attribution](LICENSING.md) for scope, third-party rights and suggested credit.
 
-Suggested scholarly credit: **Sebnoh123, Relational Compatibility Framework — Sharp interaction thresholds and structural costs of thermally masked information**, with the release version and permanent archive identifier when available. AI assistance is disclosed above.
+Suggested scholarly credit: **Sebnoh123, Relational Compatibility Framework — Sharp interaction thresholds and structural costs of thermally masked information**, with the release version and permanent archive identifier above. AI assistance is disclosed above.
